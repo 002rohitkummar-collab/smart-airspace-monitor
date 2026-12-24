@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07151f">
+  <meta name="description" content="Non-weaponized airspace monitoring demonstration using simulated tracks.">
+  <title>Smart Airspace Monitor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">◉</span><div><strong>SMART AIRSPACE</strong><small>MONITORING SYSTEM</small></div></div>
+    <span class="mode">SIMULATION</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">COLLEGE INNOVATION PROJECT</p><h1>Airspace overview</h1><p class="muted">Synthetic tracks · Non-weaponized demonstration</p></div>
+      <div class="clock" id="clock">--:--:--</div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric"><span>TRACKS</span><b id="trackCount">4</b><small>Simulated objects</small></article>
+      <article class="metric"><span>ZONE ALERTS</span><b id="alertCount">0</b><small>Inside demo radius</small></article>
+      <article class="metric"><span>NEAREST</span><b id="nearest">—</b><small>Distance from station</small></article>
+    </section>
+
+    <section class="panel radar-panel">
+      <div class="panel-head"><div><p class="eyebrow">LIVE DISPLAY</p><h2>Radar simulation</h2></div><span class="live-dot" id="liveState">PAUSED</span></div>
+      <div class="radar-wrap"><canvas id="radar" aria-label="Animated simulated radar plot"></canvas><div class="radar-center-label">DEMO STATION</div></div>
+      <div class="legend"><span><i class="dot normal"></i> Monitoring</span><span><i class="dot alert"></i> Alert zone</span><span class="range-label">Range: 20 km</span></div>
+      <div class="actions">
+        <button class="primary" id="startBtn">▶ Start simulation</button>
+        <button class="secondary" id="addBtn">＋ Add track</button>
+        <button class="secondary" id="resetBtn">↻ Reset</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">TRACK REGISTER</p><h2>Detected objects</h2></div><span class="count-pill" id="trackPill">4 TRACKS</span></div>
+      <div class="track-list" id="trackList"></div>
+    </section>
+
+    <section class="panel detail-panel">
+      <div class="panel-head"><div><p class="eyebrow">TRACK INFORMATION</p><h2>Selected object</h2></div></div>
+      <div id="details" class="details empty">Tap an object above to inspect its simulated data.</div>
+    </section>
+
+    <section class="panel settings-panel">
+      <div class="panel-head"><div><p class="eyebrow">CONFIGURATION</p><h2>Demo station settings</h2></div></div>
+      <div class="settings-grid">
+        <label>Station latitude<input id="stationLat" type="number" step="0.0001" value="28.6139"></label>
+        <label>Station longitude<input id="stationLon" type="number" step="0.0001" value="77.2090"></label>
+        <label class="wide">Alert radius <output id="radiusValue">8 km</output><input id="radius" type="range" min="2" max="18" value="8"></label>
+      </div>
+      <p class="hint">These are editable demonstration coordinates, not your phone's location.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">EVENT LOG</p><h2>System alerts</h2></div><button class="text-btn" id="clearLog">Clear</button></div>
+      <div id="eventLog" class="event-log"><p class="muted">No events yet. Start the simulation.</p></div>
+    </section>
+
+    <button class="export-btn" id="exportBtn">⇩ Export track history (CSV)</button>
+    <p class="disclaimer">DEMO DATA ONLY. This application does not detect real aircraft or drones. Coordinates, altitude and speed are generated for demonstration. No targeting, interception, jamming or engagement functions are provided.</p>
+  </main>
+  <nav class="bottom-nav"><span class="nav-active">◉<small>Monitor</small></span><span>▤<small>Tracks</small></span><span>⚙<small>Settings</small></span></nav>
+  <script src="app.js"></script>
+</body>
+</html>

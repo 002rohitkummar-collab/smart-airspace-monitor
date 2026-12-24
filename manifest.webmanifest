@@ -1,0 +1,9 @@
+{
+  "name": "Smart Airspace Monitor",
+  "short_name": "Airspace Monitor",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07131d",
+  "theme_color": "#07151f",
+  "description": "Non-weaponized airspace monitoring simulation"
+}
